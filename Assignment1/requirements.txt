@@ -1,0 +1,13 @@
+# Core dependencies for federated learning simulation
+numpy>=1.21.0
+
+# Optional: For visualization
+matplotlib>=3.4.0
+
+# Optional: For advanced experiments
+scipy>=1.7.0
+
+# Development tools (optional)
+pytest>=6.2.0
+black>=21.0
+flake8>=3.9.0
