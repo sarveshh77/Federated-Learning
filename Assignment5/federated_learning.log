@@ -1,0 +1,405 @@
+2026-02-26 15:37:59 | INFO     | FL-Main              | Federated Learning Assignment - Weighted FedAvg
+2026-02-26 15:37:59 | INFO     | FL-Runner            | Using device: cpu
+2026-02-26 15:37:59 | INFO     | FL-Runner            | Random seed set to 42
+2026-02-26 15:37:59 | INFO     | FL-Runner            | ======================================================================
+2026-02-26 15:37:59 | INFO     | FL-Runner            |    FEDERATED LEARNING: Weighted FedAvg + Global Distribution
+2026-02-26 15:37:59 | INFO     | FL-Runner            | ======================================================================
+2026-02-26 15:37:59 | INFO     | FL-Runner            | Config: {'num_clients': 5, 'num_rounds': 10, 'fraction_clients': 1.0, 'local_epochs': 2, 'local_batch_size': 64, 'local_lr': 0.01, 'local_momentum': 0.9, 'dataset': 'MNIST', 'data_dir': './data', 'iid': True, 'test_batch_size': 256, 'seed': 42, 'shards_per_client': 2}
+2026-02-26 15:37:59 | INFO     | FL-Runner            | ======================================================================
+2026-02-26 15:37:59 | INFO     | FL-Runner            | Loading MNIST dataset...
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Train samples : 60000
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Test  samples : 10000
+2026-02-26 15:56:23 | INFO     | FL-Runner            | Distributing data: IID mode
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Client 00 -> 12000 samples
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Client 01 -> 12000 samples
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Client 02 -> 12000 samples
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Client 03 -> 12000 samples
+2026-02-26 15:56:23 | INFO     | FL-Runner            |   Client 04 -> 12000 samples
+2026-02-26 15:56:23 | INFO     | FL-Runner            | Initialized 5 federated clients.
+2026-02-26 15:56:23 | INFO     | FL-Server            | Global model initialized with random weights.
+2026-02-26 15:56:23 | INFO     | FL-Server            | Model: SimpleCNN | Total params: 824,458 | Trainable: 824,458
+2026-02-26 15:56:23 | INFO     | FL-Runner            | 
+[PRE-TRAINING EVALUATION]
+2026-02-26 15:56:27 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 2.2999 | Accuracy: 9.59% (959/10000)
+2026-02-26 15:56:28 | INFO     | FL-Runner            | ROUND 1/10 START
+2026-02-26 15:56:28 | INFO     | FL-Server            | Selected 5/5 clients: [3, 1, 2, 0, 4]
+2026-02-26 15:56:28 | INFO     | FL-Server            | Distributing global model to 5 clients: [3, 1, 2, 0, 4]
+2026-02-26 15:56:28 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:56:36 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.6951
+2026-02-26 15:56:45 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.1590
+2026-02-26 15:56:45 | INFO     | Client-03            | Local training complete | Avg Loss: 0.4271
+2026-02-26 15:56:45 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:56:53 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.6812
+2026-02-26 15:57:03 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.1623
+2026-02-26 15:57:03 | INFO     | Client-01            | Local training complete | Avg Loss: 0.4218
+2026-02-26 15:57:03 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:57:13 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.6775
+2026-02-26 15:57:23 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.1644
+2026-02-26 15:57:23 | INFO     | Client-02            | Local training complete | Avg Loss: 0.4210
+2026-02-26 15:57:23 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:57:32 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.6926
+2026-02-26 15:57:42 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.1561
+2026-02-26 15:57:42 | INFO     | Client-00            | Local training complete | Avg Loss: 0.4243
+2026-02-26 15:57:42 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:57:53 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.6782
+2026-02-26 15:58:03 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.1610
+2026-02-26 15:58:03 | INFO     | Client-04            | Local training complete | Avg Loss: 0.4196
+2026-02-26 15:58:03 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 15:58:03 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 15:58:03 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 15:58:03 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 15:58:03 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 15:58:03 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 15:58:03 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 15:58:03 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 15:58:03 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 15:58:03 | INFO     | FL-Runner            | 
+[ROUND 1 - GLOBAL MODEL EVALUATION]
+2026-02-26 15:58:08 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.1060 | Accuracy: 96.97% (9697/10000)
+2026-02-26 15:58:08 | INFO     | FL-Runner            | ROUND 1 COMPLETE | Time: 100.5s | Loss: 0.1060 | Accuracy: 96.97%
+2026-02-26 15:58:08 | INFO     | FL-Runner            | ROUND 2/10 START
+2026-02-26 15:58:08 | INFO     | FL-Server            | Selected 5/5 clients: [3, 2, 1, 4, 0]
+2026-02-26 15:58:08 | INFO     | FL-Server            | Distributing global model to 5 clients: [3, 2, 1, 4, 0]
+2026-02-26 15:58:08 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:58:18 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.1217
+2026-02-26 15:58:28 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0833
+2026-02-26 15:58:28 | INFO     | Client-03            | Local training complete | Avg Loss: 0.1025
+2026-02-26 15:58:28 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:58:40 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.1252
+2026-02-26 15:58:51 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0867
+2026-02-26 15:58:51 | INFO     | Client-02            | Local training complete | Avg Loss: 0.1059
+2026-02-26 15:58:51 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:59:03 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.1123
+2026-02-26 15:59:14 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0810
+2026-02-26 15:59:14 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0967
+2026-02-26 15:59:14 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:59:26 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.1139
+2026-02-26 15:59:38 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0850
+2026-02-26 15:59:38 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0994
+2026-02-26 15:59:38 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 15:59:51 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.1126
+2026-02-26 16:00:03 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0810
+2026-02-26 16:00:03 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0968
+2026-02-26 16:00:03 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:00:03 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:00:03 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:00:03 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:00:03 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:00:03 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:00:03 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:00:03 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:00:03 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:00:03 | INFO     | FL-Runner            | 
+[ROUND 2 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:00:10 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0502 | Accuracy: 98.37% (9837/10000)
+2026-02-26 16:00:10 | INFO     | FL-Runner            | ROUND 2 COMPLETE | Time: 121.8s | Loss: 0.0502 | Accuracy: 98.37%
+2026-02-26 16:00:10 | INFO     | FL-Runner            | ROUND 3/10 START
+2026-02-26 16:00:10 | INFO     | FL-Server            | Selected 5/5 clients: [3, 2, 0, 1, 4]
+2026-02-26 16:00:10 | INFO     | FL-Server            | Distributing global model to 5 clients: [3, 2, 0, 1, 4]
+2026-02-26 16:00:10 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:00:23 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0776
+2026-02-26 16:00:36 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0603
+2026-02-26 16:00:36 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0689
+2026-02-26 16:00:36 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:00:49 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0801
+2026-02-26 16:01:01 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0606
+2026-02-26 16:01:01 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0704
+2026-02-26 16:01:01 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:01:14 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0711
+2026-02-26 16:01:27 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0546
+2026-02-26 16:01:27 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0628
+2026-02-26 16:01:27 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:01:40 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0748
+2026-02-26 16:01:53 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0562
+2026-02-26 16:01:53 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0655
+2026-02-26 16:01:53 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:02:05 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0697
+2026-02-26 16:02:17 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0578
+2026-02-26 16:02:17 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0638
+2026-02-26 16:02:17 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:02:17 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:02:17 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:02:17 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:02:17 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:02:17 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:02:17 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:02:17 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:02:17 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:02:17 | INFO     | FL-Runner            | 
+[ROUND 3 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:02:24 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0364 | Accuracy: 98.79% (9879/10000)
+2026-02-26 16:02:24 | INFO     | FL-Runner            | ROUND 3 COMPLETE | Time: 134.3s | Loss: 0.0364 | Accuracy: 98.79%
+2026-02-26 16:02:24 | INFO     | FL-Runner            | ROUND 4/10 START
+2026-02-26 16:02:24 | INFO     | FL-Server            | Selected 5/5 clients: [3, 2, 1, 0, 4]
+2026-02-26 16:02:24 | INFO     | FL-Server            | Distributing global model to 5 clients: [3, 2, 1, 0, 4]
+2026-02-26 16:02:24 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:02:36 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0577
+2026-02-26 16:02:48 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0491
+2026-02-26 16:02:48 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0534
+2026-02-26 16:02:48 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:03:00 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0599
+2026-02-26 16:03:12 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0496
+2026-02-26 16:03:12 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0548
+2026-02-26 16:03:12 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:03:24 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0569
+2026-02-26 16:03:36 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0465
+2026-02-26 16:03:36 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0517
+2026-02-26 16:03:36 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:03:49 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0572
+2026-02-26 16:04:02 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0447
+2026-02-26 16:04:02 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0509
+2026-02-26 16:04:02 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:04:14 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0557
+2026-02-26 16:04:27 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0466
+2026-02-26 16:04:27 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0512
+2026-02-26 16:04:27 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:04:27 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:04:27 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:04:27 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:04:27 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:04:27 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:04:27 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:04:27 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:04:27 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:04:27 | INFO     | FL-Runner            | 
+[ROUND 4 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:04:33 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0314 | Accuracy: 98.89% (9889/10000)
+2026-02-26 16:04:33 | INFO     | FL-Runner            | ROUND 4 COMPLETE | Time: 129.4s | Loss: 0.0314 | Accuracy: 98.89%
+2026-02-26 16:04:33 | INFO     | FL-Runner            | ROUND 5/10 START
+2026-02-26 16:04:33 | INFO     | FL-Server            | Selected 5/5 clients: [0, 3, 4, 1, 2]
+2026-02-26 16:04:33 | INFO     | FL-Server            | Distributing global model to 5 clients: [0, 3, 4, 1, 2]
+2026-02-26 16:04:33 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:04:47 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0468
+2026-02-26 16:05:00 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0375
+2026-02-26 16:05:00 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0422
+2026-02-26 16:05:00 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:05:12 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0515
+2026-02-26 16:05:25 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0403
+2026-02-26 16:05:25 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0459
+2026-02-26 16:05:25 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:05:37 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0447
+2026-02-26 16:05:50 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0392
+2026-02-26 16:05:50 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0419
+2026-02-26 16:05:50 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:06:03 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0462
+2026-02-26 16:06:16 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0365
+2026-02-26 16:06:16 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0413
+2026-02-26 16:06:16 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:06:28 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0523
+2026-02-26 16:06:40 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0407
+2026-02-26 16:06:40 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0465
+2026-02-26 16:06:40 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:06:40 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:06:40 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:06:40 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:06:40 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:06:40 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:06:40 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:06:40 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:06:40 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:06:40 | INFO     | FL-Runner            | 
+[ROUND 5 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:06:47 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0274 | Accuracy: 99.13% (9913/10000)
+2026-02-26 16:06:47 | INFO     | FL-Runner            | ROUND 5 COMPLETE | Time: 133.1s | Loss: 0.0274 | Accuracy: 99.13%
+2026-02-26 16:06:47 | INFO     | FL-Runner            | ROUND 6/10 START
+2026-02-26 16:06:47 | INFO     | FL-Server            | Selected 5/5 clients: [4, 2, 0, 3, 1]
+2026-02-26 16:06:47 | INFO     | FL-Server            | Distributing global model to 5 clients: [4, 2, 0, 3, 1]
+2026-02-26 16:06:47 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:07:00 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0379
+2026-02-26 16:07:13 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0299
+2026-02-26 16:07:13 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0339
+2026-02-26 16:07:13 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:07:24 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0445
+2026-02-26 16:07:36 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0363
+2026-02-26 16:07:36 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0404
+2026-02-26 16:07:36 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:07:49 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0397
+2026-02-26 16:08:02 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0288
+2026-02-26 16:08:02 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0343
+2026-02-26 16:08:02 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:08:15 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0405
+2026-02-26 16:08:27 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0349
+2026-02-26 16:08:27 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0377
+2026-02-26 16:08:27 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:08:39 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0420
+2026-02-26 16:08:51 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0342
+2026-02-26 16:08:51 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0381
+2026-02-26 16:08:51 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:08:51 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:08:51 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:08:51 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:08:51 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:08:51 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:08:51 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:08:51 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:08:51 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:08:51 | INFO     | FL-Runner            | 
+[ROUND 6 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:08:58 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0253 | Accuracy: 99.15% (9915/10000)
+2026-02-26 16:08:58 | INFO     | FL-Runner            | ROUND 6 COMPLETE | Time: 131.2s | Loss: 0.0253 | Accuracy: 99.15%
+2026-02-26 16:08:58 | INFO     | FL-Runner            | ROUND 7/10 START
+2026-02-26 16:08:58 | INFO     | FL-Server            | Selected 5/5 clients: [4, 1, 2, 3, 0]
+2026-02-26 16:08:58 | INFO     | FL-Server            | Distributing global model to 5 clients: [4, 1, 2, 3, 0]
+2026-02-26 16:08:58 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:09:09 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0340
+2026-02-26 16:09:21 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0274
+2026-02-26 16:09:21 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0307
+2026-02-26 16:09:21 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:09:34 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0384
+2026-02-26 16:09:47 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0294
+2026-02-26 16:09:47 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0339
+2026-02-26 16:09:47 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:09:59 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0390
+2026-02-26 16:10:11 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0311
+2026-02-26 16:10:11 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0351
+2026-02-26 16:10:11 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:10:22 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0386
+2026-02-26 16:10:34 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0297
+2026-02-26 16:10:34 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0341
+2026-02-26 16:10:34 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:10:45 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0325
+2026-02-26 16:10:56 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0281
+2026-02-26 16:10:56 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0303
+2026-02-26 16:10:56 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:10:56 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:10:56 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:10:56 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:10:56 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:10:56 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:10:56 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:10:56 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:10:56 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:10:56 | INFO     | FL-Runner            | 
+[ROUND 7 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:11:03 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0233 | Accuracy: 99.23% (9923/10000)
+2026-02-26 16:11:03 | INFO     | FL-Runner            | ROUND 7 COMPLETE | Time: 125.3s | Loss: 0.0233 | Accuracy: 99.23%
+2026-02-26 16:11:03 | INFO     | FL-Runner            | ROUND 8/10 START
+2026-02-26 16:11:03 | INFO     | FL-Server            | Selected 5/5 clients: [2, 0, 1, 3, 4]
+2026-02-26 16:11:03 | INFO     | FL-Server            | Distributing global model to 5 clients: [2, 0, 1, 3, 4]
+2026-02-26 16:11:03 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:11:15 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0362
+2026-02-26 16:11:28 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0265
+2026-02-26 16:11:28 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0314
+2026-02-26 16:11:28 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:11:40 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0302
+2026-02-26 16:11:52 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0226
+2026-02-26 16:11:52 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0264
+2026-02-26 16:11:52 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:12:02 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0304
+2026-02-26 16:12:12 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0231
+2026-02-26 16:12:12 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0267
+2026-02-26 16:12:12 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:12:21 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0329
+2026-02-26 16:12:30 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0263
+2026-02-26 16:12:30 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0296
+2026-02-26 16:12:30 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:12:41 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0301
+2026-02-26 16:12:53 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0233
+2026-02-26 16:12:53 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0267
+2026-02-26 16:12:53 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 16:12:53 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 16:12:53 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:12:53 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:12:53 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:12:53 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:12:53 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 16:12:53 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 16:12:53 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 16:12:53 | INFO     | FL-Runner            | 
+[ROUND 8 - GLOBAL MODEL EVALUATION]
+2026-02-26 16:12:59 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0220 | Accuracy: 99.28% (9928/10000)
+2026-02-26 16:12:59 | INFO     | FL-Runner            | ROUND 8 COMPLETE | Time: 116.2s | Loss: 0.0220 | Accuracy: 99.28%
+2026-02-26 16:12:59 | INFO     | FL-Runner            | ROUND 9/10 START
+2026-02-26 16:12:59 | INFO     | FL-Server            | Selected 5/5 clients: [4, 2, 3, 0, 1]
+2026-02-26 16:12:59 | INFO     | FL-Server            | Distributing global model to 5 clients: [4, 2, 3, 0, 1]
+2026-02-26 16:12:59 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:13:12 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0267
+2026-02-26 16:13:28 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0222
+2026-02-26 16:13:28 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0245
+2026-02-26 16:13:28 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:13:43 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0311
+2026-02-26 16:13:57 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0213
+2026-02-26 16:13:57 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0262
+2026-02-26 16:13:57 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 16:14:11 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0295
+2026-02-26 19:34:04 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0222
+2026-02-26 19:34:04 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0259
+2026-02-26 19:34:04 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:34:14 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0286
+2026-02-26 19:34:22 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0210
+2026-02-26 19:34:22 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0248
+2026-02-26 19:34:22 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:34:32 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0296
+2026-02-26 19:34:41 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0207
+2026-02-26 19:34:41 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0252
+2026-02-26 19:34:41 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 19:34:41 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 19:34:41 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:34:41 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:34:41 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:34:41 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:34:41 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:34:41 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 19:34:41 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 19:34:41 | INFO     | FL-Runner            | 
+[ROUND 9 - GLOBAL MODEL EVALUATION]
+2026-02-26 19:34:45 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0221 | Accuracy: 99.32% (9932/10000)
+2026-02-26 19:34:45 | INFO     | FL-Runner            | ROUND 9 COMPLETE | Time: 12105.7s | Loss: 0.0221 | Accuracy: 99.32%
+2026-02-26 19:34:45 | INFO     | FL-Runner            | ROUND 10/10 START
+2026-02-26 19:34:45 | INFO     | FL-Server            | Selected 5/5 clients: [2, 3, 1, 4, 0]
+2026-02-26 19:34:45 | INFO     | FL-Server            | Distributing global model to 5 clients: [2, 3, 1, 4, 0]
+2026-02-26 19:34:45 | INFO     | Client-02            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:34:53 | INFO     | Client-02            |   Epoch [1/2] Loss: 0.0279
+2026-02-26 19:35:01 | INFO     | Client-02            |   Epoch [2/2] Loss: 0.0219
+2026-02-26 19:35:01 | INFO     | Client-02            | Local training complete | Avg Loss: 0.0249
+2026-02-26 19:35:01 | INFO     | Client-03            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:35:09 | INFO     | Client-03            |   Epoch [1/2] Loss: 0.0239
+2026-02-26 19:35:17 | INFO     | Client-03            |   Epoch [2/2] Loss: 0.0176
+2026-02-26 19:35:17 | INFO     | Client-03            | Local training complete | Avg Loss: 0.0207
+2026-02-26 19:35:17 | INFO     | Client-01            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:35:26 | INFO     | Client-01            |   Epoch [1/2] Loss: 0.0248
+2026-02-26 19:35:34 | INFO     | Client-01            |   Epoch [2/2] Loss: 0.0184
+2026-02-26 19:35:34 | INFO     | Client-01            | Local training complete | Avg Loss: 0.0216
+2026-02-26 19:35:34 | INFO     | Client-04            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:35:42 | INFO     | Client-04            |   Epoch [1/2] Loss: 0.0235
+2026-02-26 19:35:50 | INFO     | Client-04            |   Epoch [2/2] Loss: 0.0186
+2026-02-26 19:35:50 | INFO     | Client-04            | Local training complete | Avg Loss: 0.0210
+2026-02-26 19:35:50 | INFO     | Client-00            | Starting local training | Samples: 12000 | Epochs: 2
+2026-02-26 19:35:59 | INFO     | Client-00            |   Epoch [1/2] Loss: 0.0219
+2026-02-26 19:36:07 | INFO     | Client-00            |   Epoch [2/2] Loss: 0.0190
+2026-02-26 19:36:07 | INFO     | Client-00            | Local training complete | Avg Loss: 0.0205
+2026-02-26 19:36:07 | INFO     | FL-Server            | Aggregating client updates using Weighted FedAvg...
+2026-02-26 19:36:07 | INFO     | FL-Server            |   Total samples across clients: 60000
+2026-02-26 19:36:07 | INFO     | FL-Server            |   Client update 0 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:36:07 | INFO     | FL-Server            |   Client update 1 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:36:07 | INFO     | FL-Server            |   Client update 2 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:36:07 | INFO     | FL-Server            |   Client update 3 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:36:07 | INFO     | FL-Server            |   Client update 4 | Samples: 12000 | Weight: 0.2000
+2026-02-26 19:36:07 | INFO     | FL-Server            | Aggregation complete.
+2026-02-26 19:36:07 | INFO     | FL-Server            | Global model updated with aggregated weights.
+2026-02-26 19:36:07 | INFO     | FL-Runner            | 
+[ROUND 10 - GLOBAL MODEL EVALUATION]
+2026-02-26 19:36:11 | INFO     | FL-Server            | Global Model Evaluation -> Loss: 0.0222 | Accuracy: 99.32% (9932/10000)
+2026-02-26 19:36:11 | INFO     | FL-Runner            | ROUND 10 COMPLETE | Time: 85.9s | Loss: 0.0222 | Accuracy: 99.32%
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 
+======================================================================
+2026-02-26 19:36:11 | INFO     | FL-Runner            | FEDERATED LEARNING COMPLETE - FINAL SUMMARY
+2026-02-26 19:36:11 | INFO     | FL-Runner            | ======================================================================
+2026-02-26 19:36:11 | INFO     | FL-Runner            | Round    Test Loss       Test Accuracy  
+2026-02-26 19:36:11 | INFO     | FL-Runner            | ----------------------------------------
+2026-02-26 19:36:11 | INFO     | FL-Runner            | Init     2.2999          9.59           %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 1        0.1060          96.97          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 2        0.0502          98.37          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 3        0.0364          98.79          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 4        0.0314          98.89          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 5        0.0274          99.13          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 6        0.0253          99.15          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 7        0.0233          99.23          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 8        0.0220          99.28          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 9        0.0221          99.32          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | 10       0.0222          99.32          %
+2026-02-26 19:36:11 | INFO     | FL-Runner            | ======================================================================
+2026-02-26 19:36:11 | INFO     | FL-Runner            | Best Accuracy: 99.32% at Round 9
+2026-02-26 19:36:11 | INFO     | FL-Runner            | Improvement over init: 89.73%
+2026-02-26 19:36:11 | INFO     | FL-Runner            | ======================================================================
+2026-02-26 19:36:11 | INFO     | FL-Main              | All done. Check 'federated_learning.log' for full logs.
